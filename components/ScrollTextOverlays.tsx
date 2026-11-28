@@ -1,0 +1,156 @@
+"use client"
+
+import { motion } from "framer-motion"
+
+interface TransformationStep {
+  id: string
+  tag: string
+  headline: string
+  paragraph: string
+  ctaLabel?: string
+  ctaHref?: string
+}
+
+const transformationSteps: TransformationStep[] = [
+  {
+    id: "beginning",
+    tag: "01 / The Beginning",
+    headline: "Style begins here.",
+    paragraph:
+      "Every great look starts with a single piece. Discover the transformation of everyday fashion.",
+  },
+  {
+    id: "movement",
+    tag: "02 / The Movement",
+    headline: "Move with confidence.",
+    paragraph:
+      "From effortless comfort to a bold new presence. Style that moves with you.",
+  },
+  {
+    id: "transformation",
+    tag: "03 / The Transformation",
+    headline: "Redefine your look.",
+    paragraph:
+      "More than a T-shirt. A transformation into confidence, sophistication and professional style.",
+  },
+  {
+    id: "reveal",
+    tag: "04 / The Reveal",
+    headline: "Meet THARA TEX.",
+    paragraph:
+      "Where everyday fashion meets professional elegance. Designed to make every impression count.",
+  },
+  {
+    id: "philosophy",
+    tag: "05 / Brand Philosophy",
+    headline: "Confidence is your best outfit.",
+    paragraph:
+      "Thoughtfully styled. Effortlessly comfortable. Made for people who want to stand out.",
+  },
+  {
+    id: "cta",
+    tag: "06 / Own The Moment",
+    headline: "Own your style.",
+    paragraph:
+      "Upgrade your wardrobe. Elevate your presence. Experience THARA TEX.",
+    ctaLabel: "Explore Collection",
+    ctaHref: "#collection",
+  },
+]
+
+const easeCurve = [0.22, 1, 0.36, 1] as const
+
+export function ScrollTextOverlays() {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-30 flex flex-col">
+      {transformationSteps.map((step, index) => (
+        <div
+          key={step.id}
+          id={step.id === "philosophy" ? "philosophy" : undefined}
+          className={`flex h-screen w-full flex-col items-center justify-center px-5 sm:px-8 md:px-12 ${
+            index === 0 ? "justify-start pt-24 sm:pt-28 md:pt-32" : ""
+          }`}
+        >
+          {index === 0 && (
+            <motion.div
+              initial={{ opacity: 0, y: -18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: easeCurve }}
+              className="pointer-events-auto mb-8 rounded-2xl border border-white/80 bg-white/65 px-8 py-5 text-center shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:mb-10 md:px-12 md:py-6"
+            >
+              <span className="mb-1.5 block text-xs font-semibold tracking-[0.3em] text-[#9d7942] uppercase dark:text-[#e8dcc8]">
+                THARA TEX · Brand
+              </span>
+              <h1 className="text-3xl font-black tracking-[0.12em] text-[#141210] uppercase dark:text-white sm:text-5xl md:text-6xl">
+                KODISIYA T-SHIRT
+              </h1>
+            </motion.div>
+          )}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.35 }}
+            variants={{
+              hidden: {},
+              visible: {
+                transition: {
+                  staggerChildren: 0.14,
+                },
+              },
+            }}
+            className="grid w-full max-w-7xl grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-16"
+          >
+            {/* Left Headline Card */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, x: -48 },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.8, ease: easeCurve },
+                },
+              }}
+              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-7 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:p-10"
+            >
+              <span className="mb-3 block text-xs font-semibold tracking-[0.28em] text-[#9d7942] uppercase dark:text-[#e8dcc8]">
+                {step.tag}
+              </span>
+              <h2 className="text-4xl leading-[1.05] font-bold tracking-tight text-[#141210] dark:text-white sm:text-5xl md:text-7xl">
+                {step.headline}
+              </h2>
+            </motion.div>
+
+            {/* Right Paragraph Card */}
+            <motion.div
+              variants={{
+                hidden: { opacity: 0, x: 48 },
+                visible: {
+                  opacity: 1,
+                  x: 0,
+                  transition: { duration: 0.8, ease: easeCurve },
+                },
+              }}
+              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-7 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:p-10"
+            >
+              <p className="text-base leading-relaxed text-[#141210]/80 dark:text-white/80 sm:text-lg md:text-xl">
+                {step.paragraph}
+              </p>
+
+              {step.ctaLabel && step.ctaHref && (
+                <div className="mt-6">
+                  <a
+                    href={step.ctaHref}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#141210] px-6 py-3 text-sm font-semibold tracking-wide text-[#f7f4ef] shadow-[0_0_24px_rgba(20,18,16,0.18)] transition-all duration-300 hover:scale-[1.02] hover:bg-black dark:bg-[#e8dcc8] dark:text-[#080808] dark:shadow-[0_0_24px_rgba(232,220,200,0.22)] dark:hover:bg-white dark:hover:shadow-[0_0_32px_rgba(255,255,255,0.35)]"
+                  >
+                    <span>{step.ctaLabel}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        </div>
+      ))}
+    </div>
+  )
+}

@@ -1,0 +1,374 @@
+"use client"
+
+import { useEffect, useRef, useState, type ReactNode } from "react"
+
+const VIDEO_SRC = "/tshirt/T-shirt_unfurls_with_fabric_waves_8e441455.mp4"
+const TARGET_FRAME_COUNT = 96
+
+interface HeroVideoScrollProps {
+  children?: ReactNode
+}
+
+export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
+  const containerRef = useRef<HTMLElement>(null)
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
+
+  const durationRef = useRef<number>(0)
+  const targetProgressRef = useRef<number>(0)
+  const smoothProgressRef = useRef<number>(0)
+  const targetTimeRef = useRef<number>(0)
+  const framesRef = useRef<ImageBitmap[]>([])
+  const lastDrawnIndexRef = useRef<number>(-1)
+  const rafIdRef = useRef<number | null>(null)
+
+  const [isReady, setIsReady] = useState(false)
+  const [canvasReady, setCanvasReady] = useState(false)
+  const [hasError, setHasError] = useState(false)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    let cancelled = false
+
+    const updateTargetFromScroll = () => {
+      const container = containerRef.current
+      if (!container) return
+
+      const rect = container.getBoundingClientRect()
+      const scrollableDistance = container.offsetHeight - window.innerHeight
+      if (scrollableDistance <= 0) return
+
+      const rawProgress = -rect.top / scrollableDistance
+      const progress = Math.min(1, Math.max(0, rawProgress))
+      targetProgressRef.current = progress
+
+      if (durationRef.current > 0) {
+        targetTimeRef.current = Math.min(
+          progress * durationRef.current,
+          Math.max(0, durationRef.current - 0.02)
+        )
+      }
+    }
+
+    const drawFrameToCanvas = (frameIndex: number) => {
+      const canvas = canvasRef.current
+      const frames = framesRef.current
+      if (!canvas || frames.length === 0) return
+
+      const bitmap = frames[frameIndex]
+      if (!bitmap) return
+
+      const ctx = canvas.getContext("2d")
+      if (!ctx) return
+
+      const cw = canvas.width
+      const ch = canvas.height
+      if (cw === 0 || ch === 0) return
+
+      ctx.clearRect(0, 0, cw, ch)
+
+      // object-contain math with subtle 1.08 scale to push corner watermark out
+      const scale = Math.min(cw / bitmap.width, ch / bitmap.height) * 1.08
+      const drawW = bitmap.width * scale
+      const drawH = bitmap.height * scale
+      const drawX = (cw - drawW) / 2
+      const drawY = (ch - drawH) / 2
+
+      ctx.drawImage(bitmap, drawX, drawY, drawW, drawH)
+    }
+
+    const resizeCanvas = () => {
+      const canvas = canvasRef.current
+      if (!canvas) return
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
+      if (w > 0 && h > 0) {
+        canvas.width = Math.round(w * dpr)
+        canvas.height = Math.round(h * dpr)
+        if (lastDrawnIndexRef.current >= 0) {
+          drawFrameToCanvas(lastDrawnIndexRef.current)
+        }
+      }
+    }
+
+    // Background frame extractor for zero-latency 60/120fps canvas scrubbing
+    const extractFramesInBackground = async (duration: number) => {
+      if (typeof window.createImageBitmap !== "function") return
+
+      const extractor = document.createElement("video")
+      extractor.src = VIDEO_SRC
+      extractor.muted = true
+      extractor.playsInline = true
+      extractor.preload = "auto"
+
+      await new Promise<void>((resolve, reject) => {
+        const onLoaded = () => {
+          cleanup()
+          resolve()
+        }
+        const onErr = () => {
+          cleanup()
+          reject(new Error("Extractor failed"))
+        }
+        const cleanup = () => {
+          extractor.removeEventListener("loadeddata", onLoaded)
+          extractor.removeEventListener("error", onErr)
+        }
+        extractor.addEventListener("loadeddata", onLoaded)
+        extractor.addEventListener("error", onErr)
+        extractor.load()
+      }).catch(() => undefined)
+
+      if (cancelled || extractor.readyState < 2) return
+
+      const totalFrames = TARGET_FRAME_COUNT
+      const captured: ImageBitmap[] = []
+      const safeMaxTime = Math.max(0, duration - 0.03)
+
+      for (let i = 0; i < totalFrames; i++) {
+        if (cancelled) break
+        const t = (i / (totalFrames - 1)) * safeMaxTime
+
+        await new Promise<void>((resolve) => {
+          const onSeeked = () => {
+            extractor.removeEventListener("seeked", onSeeked)
+            resolve()
+          }
+          extractor.addEventListener("seeked", onSeeked)
+          extractor.currentTime = t
+        })
+
+        if (cancelled) break
+        try {
+          const bitmap = await createImageBitmap(extractor)
+          captured.push(bitmap)
+        } catch {
+          break
+        }
+      }
+
+      if (cancelled) {
+        captured.forEach((b) => b.close())
+        return
+      }
+
+      if (captured.length >= 24) {
+        framesRef.current = captured
+        resizeCanvas()
+        const initialIndex = Math.min(
+          captured.length - 1,
+          Math.max(0, Math.round(smoothProgressRef.current * (captured.length - 1)))
+        )
+        lastDrawnIndexRef.current = initialIndex
+        drawFrameToCanvas(initialIndex)
+        setCanvasReady(true)
+      } else {
+        captured.forEach((b) => b.close())
+      }
+    }
+
+    const syncDuration = () => {
+      if (Number.isFinite(video.duration) && video.duration > 0) {
+        const firstLoad = durationRef.current === 0
+        durationRef.current = video.duration
+        setIsReady(true)
+        updateTargetFromScroll()
+        if (firstLoad) {
+          void extractFramesInBackground(video.duration)
+        }
+      }
+    }
+
+    if (video.readyState >= 1) {
+      syncDuration()
+    }
+
+    const seekFallbackVideo = () => {
+      const vid = videoRef.current
+      if (!vid || durationRef.current <= 0 || vid.readyState < 1 || vid.seeking) {
+        return
+      }
+      const current = vid.currentTime
+      const diff = targetTimeRef.current - current
+      if (Math.abs(diff) > 0.016) {
+        const step = Math.abs(diff) > 0.6 ? diff * 0.25 : diff * 0.16
+        vid.currentTime = Math.min(
+          Math.max(0, current + step),
+          Math.max(0, durationRef.current - 0.02)
+        )
+      }
+    }
+
+    const tick = () => {
+      // Smooth progress using frame-rate-friendly exponential damping
+      smoothProgressRef.current +=
+        (targetProgressRef.current - smoothProgressRef.current) * 0.12
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${smoothProgressRef.current})`
+      }
+
+      const frames = framesRef.current
+      if (frames.length > 0) {
+        const index = Math.min(
+          frames.length - 1,
+          Math.max(0, Math.round(smoothProgressRef.current * (frames.length - 1)))
+        )
+        if (index !== lastDrawnIndexRef.current) {
+          lastDrawnIndexRef.current = index
+          drawFrameToCanvas(index)
+        }
+      } else {
+        seekFallbackVideo()
+      }
+
+      rafIdRef.current = window.requestAnimationFrame(tick)
+    }
+
+    const onScroll = () => {
+      updateTargetFromScroll()
+    }
+
+    const onResize = () => {
+      resizeCanvas()
+      updateTargetFromScroll()
+    }
+
+    resizeCanvas()
+    video.addEventListener("loadedmetadata", syncDuration)
+    video.addEventListener("seeked", seekFallbackVideo)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onResize, { passive: true })
+
+    updateTargetFromScroll()
+    rafIdRef.current = window.requestAnimationFrame(tick)
+
+    return () => {
+      cancelled = true
+      video.removeEventListener("loadedmetadata", syncDuration)
+      video.removeEventListener("seeked", seekFallbackVideo)
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onResize)
+      if (rafIdRef.current !== null) {
+        window.cancelAnimationFrame(rafIdRef.current)
+      }
+      framesRef.current.forEach((b) => b.close())
+      framesRef.current = []
+    }
+  }, [])
+
+  return (
+    <section
+      id="home"
+      ref={containerRef}
+      aria-label="THARA TEX Transformation Showcase"
+      className="relative h-[600vh] w-full"
+    >
+      {/* Sticky full-viewport stage */}
+      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#f7f4ef] transition-colors duration-300 dark:bg-[#080808]">
+        {/* Subtle studio radial backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(157,121,66,0.1)_0%,rgba(235,227,214,0.35)_45%,#f7f4ef_80%)] dark:bg-[radial-gradient(circle_at_center,rgba(212,180,131,0.12)_0%,rgba(41,34,28,0.32)_38%,#080808_78%)]"
+        />
+
+        {/* Scroll-driven transformation stage (Canvas 120fps buffer + instant video fallback) */}
+        {!hasError ? (
+          <div className="relative z-10 flex h-full w-full items-center justify-center overflow-hidden">
+            <video
+              ref={videoRef}
+              src={VIDEO_SRC}
+              muted
+              playsInline
+              preload="auto"
+              disablePictureInPicture
+              onLoadedMetadata={(e) => {
+                const vid = e.currentTarget
+                if (Number.isFinite(vid.duration) && vid.duration > 0) {
+                  durationRef.current = vid.duration
+                  setIsReady(true)
+                }
+              }}
+              onError={() => setHasError(true)}
+              className={`h-full w-full scale-[1.08] object-contain transition-opacity duration-500 ${
+                isReady && !canvasReady ? "opacity-100" : "opacity-0"
+              }`}
+            />
+
+            <canvas
+              ref={canvasRef}
+              aria-hidden="true"
+              className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-300 ${
+                canvasReady ? "opacity-100" : "opacity-0"
+              }`}
+            />
+
+            {/* Soft bottom-right corner blend to ensure no Gemini watermark is visible */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 bottom-0 z-20 h-28 w-44 bg-[radial-gradient(ellipse_at_bottom_right,#f7f4ef_45%,transparent_80%)] dark:bg-[radial-gradient(ellipse_at_bottom_right,#080808_45%,transparent_80%)]"
+            />
+          </div>
+        ) : (
+          <div className="relative z-10 flex max-w-md flex-col items-center rounded-2xl border border-black/15 bg-black/5 p-8 text-center backdrop-blur-md dark:border-white/15 dark:bg-white/5">
+            <p className="text-xs font-semibold tracking-[0.25em] text-[#9d7942] uppercase dark:text-[#d4b483]">
+              THARA TEX
+            </p>
+            <p className="mt-3 text-base text-[#141210]/80 dark:text-white/80">
+              The transformation reel could not be loaded. Please refresh or scroll to explore the collection below.
+            </p>
+          </div>
+        )}
+
+        {/* Subtle loading state */}
+        {!isReady && !hasError && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-3"
+          >
+            <span className="text-xs font-medium tracking-[0.35em] text-[#141210]/60 uppercase dark:text-white/60">
+              THARA TEX
+            </span>
+            <div className="h-px w-24 overflow-hidden bg-black/15 dark:bg-white/15">
+              <div className="h-full w-1/2 animate-pulse bg-[#9d7942] dark:bg-[#d4b483]" />
+            </div>
+          </div>
+        )}
+
+        {/* Top and bottom edge gradients for seamless section transitions */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-28 bg-gradient-to-b from-[#f7f4ef]/80 to-transparent dark:from-[#080808]/80"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-32 bg-gradient-to-t from-[#f7f4ef] via-[#f7f4ef]/40 to-transparent dark:from-[#080808] dark:via-[#080808]/40"
+        />
+
+        {/* Scroll cue & smooth progress indicator at bottom of sticky stage */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-6 left-1/2 z-30 flex w-48 -translate-x-1/2 flex-col items-center gap-2 text-[#141210]/55 dark:text-white/55"
+        >
+          <span className="text-[10px] font-medium tracking-[0.3em] uppercase">
+            Scroll to Transform
+          </span>
+          <div className="h-[2px] w-full overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
+            <div
+              ref={progressBarRef}
+              style={{ transform: "scaleX(0)" }}
+              className="h-full w-full origin-left bg-[#9d7942] will-change-transform dark:bg-[#d4b483]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll-triggered text overlays layered over the 600vh track */}
+      {children}
+    </section>
+  )
+}
