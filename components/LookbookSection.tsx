@@ -5,31 +5,31 @@ import { motion } from "framer-motion"
 const moments = [
   {
     time: "08:00 AM",
-    phase: "Morning Studio",
+    phase: "Morning Start",
     outfit: "Everyday Essentials",
     summary:
-      "Start the day in breathable 260 GSM combed cotton with an effortless, clean silhouette.",
+      "Start your routine in 100% pure cotton with a soft, breathable feel built for regular daily wear.",
   },
   {
     time: "12:30 PM",
-    phase: "Client Lunch",
-    outfit: "Smart Casual Layer",
+    phase: "Midday Errands",
+    outfit: "Relaxed Daily Fit",
     summary:
-      "Add a structured overshirt for instant polish without losing relaxed comfort.",
+      "Stay cool and comfortable through warm afternoons in lightweight, airy cotton jersey.",
   },
   {
-    time: "03:00 PM",
-    phase: "Executive Boardroom",
-    outfit: "Business Professional",
+    time: "05:00 PM",
+    phase: "Evening Hangout",
+    outfit: "Signature Kodisiya Tee",
     summary:
-      "Step into sharp tailored suiting designed for authority, poise, and movement.",
+      "Clean, crisp everyday T-shirt styling that keeps its shape from morning till evening.",
   },
   {
-    time: "08:00 PM",
-    phase: "Evening Reception",
-    outfit: "Signature Presence",
+    time: "09:00 PM",
+    phase: "Home & Unwind",
+    outfit: "All-Day Cotton Comfort",
     summary:
-      "Finish the day crisp and wrinkle-free—confident in every setting.",
+      "End the day in the same effortless softness—100% cotton made purely for daily living.",
   },
 ]
 

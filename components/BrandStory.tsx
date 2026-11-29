@@ -10,8 +10,8 @@ const pillars = [
   },
   {
     number: "02",
-    title: "Fluid Tailoring",
-    detail: "Clean silhouettes that transition seamlessly from studio to boardroom.",
+    title: "100% Pure Cotton",
+    detail: "Soft, breathable cotton made strictly for regular daily T-shirt wear.",
   },
   {
     number: "03",

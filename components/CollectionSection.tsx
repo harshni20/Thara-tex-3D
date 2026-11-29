@@ -13,27 +13,27 @@ interface CollectionItem {
 const collections: CollectionItem[] = [
   {
     index: "01",
-    category: "Core Foundation",
+    category: "Daily Regular Wear",
     title: "Everyday Essentials",
     description:
-      "Precision-cut crewnecks and elevated tees crafted from ultra-soft, structured jersey for effortless daily wear.",
-    details: "Heavyweight 260 GSM · Tailored Drape",
+      "Soft 100% pure cotton crewnecks built for regular daily use, delivering breathable comfort from morning to night.",
+    details: "100% Pure Cotton · Daily Regular Fit",
   },
   {
     index: "02",
-    category: "Versatile Transition",
-    title: "Smart Casual",
+    category: "Casual Comfort",
+    title: "Relaxed Daily Fit",
     description:
-      "Minimalist knitwear, structured overshirts, and refined layers designed to bridge relaxed mornings and evening meetings.",
-    details: "Architectural Fit · Warm Neutral Palette",
+      "Pre-shrunk, lightweight cotton tees with an effortless drape made strictly for everyday casual wear and repeated washes.",
+    details: "Breathable Jersey · Pre-Shrunk Finish",
   },
   {
     index: "03",
-    category: "Executive Tailoring",
-    title: "Business Professional",
+    category: "Flagship Line",
+    title: "Signature Kodisiya Tees",
     description:
-      "Sharp blazers, pleated trousers, and commanding suiting engineered for presence, movement, and modern authority.",
-    details: "Wrinkle-Resistant Weave · Bespoke Silhouette",
+      "Our signature 100% cotton daily-use T-shirts crafted in Tiruppur for lasting softness, collar retention, and all-day ease.",
+    details: "100% Combed Cotton · Tiruppur Craft",
   },
 ]
 
@@ -60,15 +60,15 @@ export function CollectionSection() {
             </h2>
           </div>
           <p className="max-w-md text-base leading-relaxed text-[#141210]/70 dark:text-white/65 md:text-lg">
-            Three signature chapters designed to take you from effortless comfort
-            to unmistakable professional presence.
+            Three 100% cotton T-shirt lines crafted strictly for regular daily
+            comfort and effortless everyday wear.
           </p>
         </motion.div>
 
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.05 }}
           variants={{
             hidden: {},
             visible: {

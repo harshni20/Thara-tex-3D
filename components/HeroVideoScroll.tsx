@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 
 const VIDEO_SRC = "/tshirt/T-shirt_unfurls_with_fabric_waves_8e441455.mp4"
-const TARGET_FRAME_COUNT = 96
+const TARGET_FRAME_COUNT = 140
 
 interface HeroVideoScrollProps {
   children?: ReactNode
@@ -20,7 +20,8 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
   const smoothProgressRef = useRef<number>(0)
   const targetTimeRef = useRef<number>(0)
   const framesRef = useRef<ImageBitmap[]>([])
-  const lastDrawnIndexRef = useRef<number>(-1)
+  const lastDrawnFloatRef = useRef<number>(-1)
+  const lastTickTimeRef = useRef<number>(0)
   const rafIdRef = useRef<number | null>(null)
 
   const [isReady, setIsReady] = useState(false)
@@ -53,13 +54,19 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       }
     }
 
-    const drawFrameToCanvas = (frameIndex: number) => {
+    const drawBlendedFrameToCanvas = (exactFrame: number) => {
       const canvas = canvasRef.current
       const frames = framesRef.current
       if (!canvas || frames.length === 0) return
 
-      const bitmap = frames[frameIndex]
-      if (!bitmap) return
+      const maxIdx = frames.length - 1
+      const clamped = Math.min(maxIdx, Math.max(0, exactFrame))
+      const floorIdx = Math.floor(clamped)
+      const ceilIdx = Math.min(maxIdx, floorIdx + 1)
+      const blend = clamped - floorIdx
+
+      const baseBitmap = frames[floorIdx]
+      if (!baseBitmap) return
 
       const ctx = canvas.getContext("2d")
       if (!ctx) return
@@ -71,13 +78,22 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       ctx.clearRect(0, 0, cw, ch)
 
       // object-contain math with subtle 1.08 scale to push corner watermark out
-      const scale = Math.min(cw / bitmap.width, ch / bitmap.height) * 1.08
-      const drawW = bitmap.width * scale
-      const drawH = bitmap.height * scale
+      const scale = Math.min(cw / baseBitmap.width, ch / baseBitmap.height) * 1.08
+      const drawW = baseBitmap.width * scale
+      const drawH = baseBitmap.height * scale
       const drawX = (cw - drawW) / 2
       const drawY = (ch - drawH) / 2
 
-      ctx.drawImage(bitmap, drawX, drawY, drawW, drawH)
+      ctx.globalAlpha = 1
+      ctx.drawImage(baseBitmap, drawX, drawY, drawW, drawH)
+
+      // Sub-frame cross-fade between adjacent frames for zero-step smoothness
+      const nextBitmap = frames[ceilIdx]
+      if (nextBitmap && ceilIdx !== floorIdx && blend > 0.01) {
+        ctx.globalAlpha = blend
+        ctx.drawImage(nextBitmap, drawX, drawY, drawW, drawH)
+        ctx.globalAlpha = 1
+      }
     }
 
     const resizeCanvas = () => {
@@ -89,8 +105,8 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       if (w > 0 && h > 0) {
         canvas.width = Math.round(w * dpr)
         canvas.height = Math.round(h * dpr)
-        if (lastDrawnIndexRef.current >= 0) {
-          drawFrameToCanvas(lastDrawnIndexRef.current)
+        if (lastDrawnFloatRef.current >= 0) {
+          drawBlendedFrameToCanvas(lastDrawnFloatRef.current)
         }
       }
     }
@@ -144,7 +160,10 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
 
         if (cancelled) break
         try {
-          const bitmap = await createImageBitmap(extractor)
+          const bitmap = await createImageBitmap(extractor, {
+            resizeWidth: Math.min(extractor.videoWidth || 1280, 1280),
+            resizeQuality: "medium",
+          })
           captured.push(bitmap)
         } catch {
           break
@@ -159,12 +178,12 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       if (captured.length >= 24) {
         framesRef.current = captured
         resizeCanvas()
-        const initialIndex = Math.min(
+        const initialFloat = Math.min(
           captured.length - 1,
-          Math.max(0, Math.round(smoothProgressRef.current * (captured.length - 1)))
+          Math.max(0, smoothProgressRef.current * (captured.length - 1))
         )
-        lastDrawnIndexRef.current = initialIndex
-        drawFrameToCanvas(initialIndex)
+        lastDrawnFloatRef.current = initialFloat
+        drawBlendedFrameToCanvas(initialFloat)
         setCanvasReady(true)
       } else {
         captured.forEach((b) => b.close())
@@ -203,10 +222,17 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       }
     }
 
-    const tick = () => {
-      // Smooth progress using frame-rate-friendly exponential damping
+    const tick = (now: number) => {
+      const dt =
+        lastTickTimeRef.current > 0
+          ? Math.min(0.05, (now - lastTickTimeRef.current) / 1000)
+          : 0.016
+      lastTickTimeRef.current = now
+
+      // Frame-rate independent exponential smoothing (consistent across 60/120/144Hz)
+      const alpha = 1 - Math.exp(-9 * dt)
       smoothProgressRef.current +=
-        (targetProgressRef.current - smoothProgressRef.current) * 0.12
+        (targetProgressRef.current - smoothProgressRef.current) * alpha
 
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${smoothProgressRef.current})`
@@ -214,13 +240,13 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
 
       const frames = framesRef.current
       if (frames.length > 0) {
-        const index = Math.min(
+        const exactFrame = Math.min(
           frames.length - 1,
-          Math.max(0, Math.round(smoothProgressRef.current * (frames.length - 1)))
+          Math.max(0, smoothProgressRef.current * (frames.length - 1))
         )
-        if (index !== lastDrawnIndexRef.current) {
-          lastDrawnIndexRef.current = index
-          drawFrameToCanvas(index)
+        if (Math.abs(exactFrame - lastDrawnFloatRef.current) > 0.004) {
+          lastDrawnFloatRef.current = exactFrame
+          drawBlendedFrameToCanvas(exactFrame)
         }
       } else {
         seekFallbackVideo()
@@ -310,7 +336,7 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
             {/* Soft bottom-right corner blend to ensure no Gemini watermark is visible */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute right-0 bottom-0 z-20 h-28 w-44 bg-[radial-gradient(ellipse_at_bottom_right,#f7f4ef_45%,transparent_80%)] dark:bg-[radial-gradient(ellipse_at_bottom_right,#080808_45%,transparent_80%)]"
+              className="pointer-events-none absolute right-0 bottom-0 z-20 h-40 w-64 bg-[radial-gradient(ellipse_at_bottom_right,#f7f4ef_52%,transparent_82%)] dark:bg-[radial-gradient(ellipse_at_bottom_right,#080808_52%,transparent_82%)]"
             />
           </div>
         ) : (

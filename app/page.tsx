@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer"
 import { HeroVideoScroll } from "@/components/HeroVideoScroll"
 import { LookbookSection } from "@/components/LookbookSection"
 import { Navbar } from "@/components/Navbar"
+import { ProcessSection } from "@/components/ProcessSection"
 import { ScrollTextOverlays } from "@/components/ScrollTextOverlays"
 import { TestimonialsSection } from "@/components/TestimonialsSection"
 
@@ -26,6 +27,7 @@ export default function HomePage() {
         </HeroVideoScroll>
 
         <BrandStory />
+        <ProcessSection />
         <CollectionSection />
         <CraftsmanshipSection />
         <LookbookSection />

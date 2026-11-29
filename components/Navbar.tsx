@@ -109,9 +109,12 @@ export function Navbar() {
       >
         <a
           href="#home"
-          className="text-base font-bold tracking-[0.24em] text-[#141210] uppercase transition-opacity hover:opacity-85 dark:text-white md:text-lg"
+          className="flex flex-wrap items-center gap-2.5 text-base font-bold tracking-[0.24em] text-[#141210] uppercase transition-opacity hover:opacity-85 dark:text-white md:text-lg"
         >
-          THARA TEX
+          <span>THARA TEX</span>
+          <span className="rounded-lg border border-black/15 bg-black/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#9d7942] dark:border-white/20 dark:bg-white/10 dark:text-[#e8dcc8] md:text-xs">
+            Shop No: A108
+          </span>
         </a>
 
         {/* Desktop Links */}

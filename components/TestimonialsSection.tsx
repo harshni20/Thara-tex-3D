@@ -4,31 +4,31 @@ import { motion } from "framer-motion"
 
 const highlights = [
   {
-    metric: "260 GSM",
-    label: "Heavyweight Combed Cotton",
+    metric: "100%",
+    label: "Pure Combed Cotton",
   },
   {
     metric: "Tiruppur",
     label: "Crafted in India's Textile Capital",
   },
   {
-    metric: "360°",
-    label: "Day-to-Boardroom Versatility",
+    metric: "Daily",
+    label: "Built Strictly for Regular T-Shirt Use",
   },
 ]
 
 const testimonials = [
   {
     quote:
-      "The fit feels bespoke right off the rack. I wear the essentials under a blazer for client presentations and stay comfortable all day.",
+      "The 100% cotton fabric feels super soft right from day one. It is my go-to T-shirt for regular daily wear and holds its shape after every wash.",
     author: "Arjun K.",
-    role: "Creative Director",
+    role: "Daily Wear Customer",
   },
   {
     quote:
-      "THARA TEX nailed the balance between relaxed luxury and crisp executive tailoring. The fabric weight is unmatched.",
+      "Kodisiya T-shirts from THARA TEX are unbeatable for everyday comfort—breathable, clean fit, and pure cotton.",
     author: "Vikram S.",
-    role: "Founder & Architect",
+    role: "Verified Buyer",
   },
 ]
 

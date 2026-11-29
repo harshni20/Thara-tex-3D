@@ -17,8 +17,8 @@ const footerColumns = [
     title: "Shop",
     links: [
       { label: "Everyday Essentials", href: "#collection" },
-      { label: "Smart Casual", href: "#collection" },
-      { label: "Business Professional", href: "#collection" },
+      { label: "Relaxed Daily Fit", href: "#collection" },
+      { label: "Signature Kodisiya Tees", href: "#collection" },
     ],
   },
   {
@@ -62,7 +62,7 @@ export function Footer() {
             Contact
           </h2>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10">
+          <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3 md:gap-8">
             <div>
               <span className="block text-xs font-medium tracking-[0.22em] text-[#141210]/60 uppercase dark:text-white/60">
                 Phone
@@ -77,11 +77,21 @@ export function Footer() {
 
             <div>
               <span className="block text-xs font-medium tracking-[0.22em] text-[#141210]/60 uppercase dark:text-white/60">
-                Address
+                Address 1 · Tiruppur
               </span>
-              <address className="mt-2 not-italic text-base font-bold leading-relaxed text-[#141210] dark:text-white md:text-lg">
+              <address className="mt-2 not-italic text-base font-bold leading-relaxed text-[#141210] dark:text-white">
                 72/32, Nesavalar Colony 2nd St, near Mariyamman Temple,
                 Thirumalai Nagar, Nesavalar Colony, Tiruppur, Tamil Nadu 641602
+              </address>
+            </div>
+
+            <div>
+              <span className="block text-xs font-medium tracking-[0.22em] text-[#141210]/60 uppercase dark:text-white/60">
+                Address 2 · Erode
+              </span>
+              <address className="mt-2 not-italic text-base font-bold leading-relaxed text-[#141210] dark:text-white">
+                CK Baniyan Market, 194/50D, Bhavani Main Rd, Ashokapuram,
+                Erode, Tamil Nadu 638004
               </address>
             </div>
           </div>
@@ -97,8 +107,8 @@ export function Footer() {
               THARA TEX
             </a>
             <p className="mt-4 text-sm leading-relaxed text-[#141210]/65 dark:text-white/60">
-              Modern essentials and tailored business attire crafted for those
-              who lead with confidence.
+              100% pure cotton T-shirts crafted for everyday comfort and regular
+              daily wear.
             </p>
           </div>
 

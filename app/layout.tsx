@@ -13,15 +13,14 @@ const outfit = Outfit({
 export const metadata: Metadata = {
   title: "THARA TEX | Redefine Your Style",
   description:
-    "THARA TEX is a modern clothing and fashion brand specialising in stylish T-shirts and business professional outfits. Experience the transformation of everyday fashion.",
+    "THARA TEX & KODISIYA T-SHIRT — 100% pure cotton T-shirts crafted strictly for regular daily use and everyday comfort.",
   keywords: [
     "THARA TEX",
-    "fashion",
-    "luxury T-shirts",
-    "business professional outfits",
-    "menswear",
-    "smart casual",
-    "modern tailoring",
+    "KODISIYA T-SHIRT",
+    "100% cotton T-shirts",
+    "daily wear T-shirts",
+    "regular use T-shirts",
+    "Tiruppur T-shirts",
   ],
   openGraph: {
     title: "THARA TEX | Redefine Your Style",
