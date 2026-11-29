@@ -53,7 +53,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="border-t border-black/10 bg-[#efe9df] pt-20 pb-12 text-[#141210] transition-colors duration-300 dark:border-white/10 dark:bg-[#050505] dark:text-white"
+      className="border-t border-black/10 bg-[#efe9df]/45 pt-20 pb-12 text-[#141210] transition-colors duration-300 dark:border-white/10 dark:bg-[#050505]/45 dark:text-white"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         {/* Highlighted Glassmorphic Contact Card above THARA TEX & Private Access */}

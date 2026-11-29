@@ -34,7 +34,7 @@ const testimonials = [
 
 export function TestimonialsSection() {
   return (
-    <section className="relative overflow-hidden border-t border-black/10 bg-[#f7f4ef] py-24 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808] md:py-32">
+    <section className="relative overflow-hidden border-t border-black/10 bg-[#f7f4ef]/20 py-24 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808]/25 md:py-32">
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         {/* Brand Metrics Strip */}
         <motion.div

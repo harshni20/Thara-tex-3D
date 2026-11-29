@@ -81,13 +81,10 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
 
       ctx.clearRect(0, 0, cw, ch)
 
-      // Use full-bleed cover on portrait/mobile screens so the video fills the screen,
-      // and contain on landscape/desktop screens with a subtle 1.08 scale to push corner watermark out.
-      const isPortrait = ch > cw
-      const baseScale = isPortrait
-        ? Math.max(cw / baseBitmap.width, ch / baseBitmap.height)
-        : Math.min(cw / baseBitmap.width, ch / baseBitmap.height)
-      const scale = baseScale * (isPortrait ? 1.04 : 1.08)
+      // Full-bleed cover across all screen sizes (desktop, tablet, and mobile)
+      // with a subtle 1.06 scale to push the corner watermark out cleanly.
+      const scale =
+        Math.max(cw / baseBitmap.width, ch / baseBitmap.height) * 1.06
       const drawW = baseBitmap.width * scale
       const drawH = baseBitmap.height * scale
       const drawX = (cw - drawW) / 2
@@ -169,7 +166,14 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
     }
 
     const extractFramesInBackground = async (duration: number) => {
-      if (typeof window.createImageBitmap !== "function") return
+      // Mobile browsers (especially iOS Safari) often return blank frames from
+      // offscreen unattached <video> elements; keep direct <video> playback on mobile.
+      if (
+        window.innerWidth < 768 ||
+        typeof window.createImageBitmap !== "function"
+      ) {
+        return
+      }
 
       const extractor = document.createElement("video")
       extractor.src = VIDEO_SRC
@@ -347,9 +351,9 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       id="home"
       ref={containerRef}
       aria-label="THARA TEX Transformation Showcase"
-      className="relative h-[600vh] w-full"
+      className="relative w-full"
     >
-      {/* Sticky full-viewport stage (dvh handles mobile browser toolbars cleanly) */}
+      {/* Sticky full-viewport stage */}
       <div className="sticky top-0 flex h-dvh w-full items-center justify-center overflow-hidden bg-[#f7f4ef] transition-colors duration-300 dark:bg-[#080808]">
         {/* Subtle studio radial backdrop */}
         <div
@@ -371,12 +375,16 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
                 const vid = e.currentTarget
                 if (Number.isFinite(vid.duration) && vid.duration > 0) {
                   durationRef.current = vid.duration
+                  if (vid.currentTime === 0) {
+                    vid.currentTime = 0.001
+                  }
                   setIsReady(true)
                 }
               }}
+              onLoadedData={() => setIsReady(true)}
               onError={() => setHasError(true)}
-              className={`h-full w-full transition-opacity duration-500 [@media(orientation:landscape)]:scale-[1.08] [@media(orientation:landscape)]:object-contain [@media(orientation:portrait)]:scale-[1.04] [@media(orientation:portrait)]:object-cover ${
-                isReady && !canvasReady ? "opacity-100" : "opacity-0"
+              className={`h-full w-full object-cover object-center transition-opacity duration-500 md:scale-[1.06] ${
+                !canvasReady ? "opacity-100" : "opacity-0"
               }`}
             />
 
@@ -448,8 +456,8 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
         </div>
       </div>
 
-      {/* Scroll-triggered text overlays layered over the 600vh track */}
-      {children}
+      {/* Scroll-triggered overlays & story/process sections layered over the pinned video */}
+      <div className="relative z-30 -mt-[100dvh]">{children}</div>
     </section>
   )
 }

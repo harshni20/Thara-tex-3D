@@ -54,7 +54,7 @@ export function CollectionSection() {
   return (
     <section
       id="collection"
-      className="relative border-t border-black/10 bg-gradient-to-b from-[#f7f4ef] via-[#efe8dc] to-[#f7f4ef] py-28 transition-colors duration-300 dark:border-white/10 dark:from-[#080808] dark:via-[#120f0d] dark:to-[#080808] md:py-36"
+      className="relative border-t border-black/10 bg-[#f7f4ef]/20 py-28 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808]/25 md:py-36"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <motion.div

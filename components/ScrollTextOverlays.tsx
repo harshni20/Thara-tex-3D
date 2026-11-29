@@ -62,7 +62,7 @@ const easeCurve = [0.22, 1, 0.36, 1] as const
 
 export function ScrollTextOverlays() {
   return (
-    <div className="pointer-events-none absolute inset-0 z-30 flex flex-col">
+    <div className="pointer-events-none relative z-30 flex flex-col">
       {transformationSteps.map((step, index) => (
         <div
           key={step.id}

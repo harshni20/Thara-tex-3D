@@ -24,7 +24,7 @@ export function BrandStory() {
   return (
     <section
       id="story"
-      className="relative overflow-hidden border-t border-black/10 bg-[#f7f4ef] py-28 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808] md:py-40"
+      className="relative overflow-hidden border-t border-black/10 bg-[#f7f4ef]/20 py-28 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808]/25 md:py-40"
     >
       <div
         aria-hidden="true"

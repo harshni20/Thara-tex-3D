@@ -24,18 +24,16 @@ export default function HomePage() {
       <main>
         <HeroVideoScroll>
           <ScrollTextOverlays />
+          <BrandStory />
+          <ProcessSection />
+          <CollectionSection />
+          <CraftsmanshipSection />
+          <LookbookSection />
+          <TestimonialsSection />
+          <FinalCTA />
+          <Footer />
         </HeroVideoScroll>
-
-        <BrandStory />
-        <ProcessSection />
-        <CollectionSection />
-        <CraftsmanshipSection />
-        <LookbookSection />
-        <TestimonialsSection />
-        <FinalCTA />
       </main>
-
-      <Footer />
     </div>
   )
 }

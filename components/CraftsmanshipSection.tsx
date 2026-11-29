@@ -61,7 +61,7 @@ export function CraftsmanshipSection() {
   return (
     <section
       id="craftsmanship"
-      className="relative overflow-hidden border-t border-black/10 bg-[#f7f4ef] py-28 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808] md:py-36"
+      className="relative overflow-hidden border-t border-black/10 bg-[#f7f4ef]/20 py-28 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808]/25 md:py-36"
     >
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <motion.div

@@ -4,11 +4,11 @@ import { motion } from "framer-motion"
 
 export function FinalCTA() {
   return (
-    <section className="relative overflow-hidden border-t border-black/10 bg-[#f7f4ef] py-32 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808] md:py-44">
+    <section className="relative overflow-hidden border-t border-black/10 bg-[#f7f4ef]/20 py-32 transition-colors duration-300 dark:border-white/10 dark:bg-[#080808]/25 md:py-44">
       {/* Subtle angled architectural backdrop */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -skew-y-3 bg-[linear-gradient(135deg,rgba(235,227,214,0.85)_0%,rgba(247,244,239,0.95)_60%,rgba(157,121,66,0.12)_100%)] dark:bg-[linear-gradient(135deg,rgba(41,34,28,0.55)_0%,rgba(8,8,8,0.95)_60%,rgba(212,180,131,0.08)_100%)]"
+        className="pointer-events-none absolute inset-0 -skew-y-3 bg-[linear-gradient(135deg,rgba(235,227,214,0.45)_0%,rgba(247,244,239,0.55)_60%,rgba(157,121,66,0.1)_100%)] dark:bg-[linear-gradient(135deg,rgba(41,34,28,0.4)_0%,rgba(8,8,8,0.55)_60%,rgba(212,180,131,0.08)_100%)]"
       />
       <div
         aria-hidden="true"

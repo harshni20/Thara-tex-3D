@@ -35,7 +35,7 @@ const moments = [
 
 export function LookbookSection() {
   return (
-    <section className="relative overflow-hidden border-t border-black/10 bg-[#efe9df]/50 py-28 transition-colors duration-300 dark:border-white/10 dark:bg-[#0b0a09] md:py-36">
+    <section className="relative overflow-hidden border-t border-black/10 bg-[#efe9df]/20 py-28 transition-colors duration-300 dark:border-white/10 dark:bg-[#0b0a09]/25 md:py-36">
       <div className="mx-auto max-w-6xl px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 28 }}
