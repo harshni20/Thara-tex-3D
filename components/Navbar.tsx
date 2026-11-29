@@ -101,7 +101,7 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary Navigation"
-        className={`flex items-center justify-between rounded-2xl border px-5 py-3.5 backdrop-blur-md transition-all duration-500 md:px-8 ${
+        className={`flex items-center justify-between rounded-2xl border px-3.5 py-3 backdrop-blur-md transition-all duration-500 sm:px-5 sm:py-3.5 md:px-8 ${
           scrolled
             ? "border-black/15 bg-[#f7f4ef]/85 shadow-[0_12px_40px_rgba(0,0,0,0.1)] dark:border-white/15 dark:bg-[#080808]/80 dark:shadow-[0_12px_40px_rgba(0,0,0,0.55)]"
             : "border-black/10 bg-white/40 dark:border-white/10 dark:bg-white/[0.04]"
@@ -109,10 +109,10 @@ export function Navbar() {
       >
         <a
           href="#home"
-          className="flex flex-wrap items-center gap-2.5 text-base font-bold tracking-[0.24em] text-[#141210] uppercase transition-opacity hover:opacity-85 dark:text-white md:text-lg"
+          className="flex items-center gap-1.5 text-sm font-bold tracking-[0.18em] text-[#141210] uppercase transition-opacity hover:opacity-85 sm:gap-2.5 sm:text-base sm:tracking-[0.24em] dark:text-white md:text-lg"
         >
-          <span>THARA TEX</span>
-          <span className="rounded-lg border border-black/15 bg-black/5 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.16em] text-[#9d7942] dark:border-white/20 dark:bg-white/10 dark:text-[#e8dcc8] md:text-xs">
+          <span className="whitespace-nowrap">THARA TEX</span>
+          <span className="whitespace-nowrap rounded-lg border border-black/15 bg-black/5 px-2 py-0.5 text-[9px] font-semibold tracking-[0.12em] text-[#9d7942] sm:px-2.5 sm:text-[10px] sm:tracking-[0.16em] dark:border-white/20 dark:bg-white/10 dark:text-[#e8dcc8] md:text-xs">
             Shop No: A108
           </span>
         </a>
@@ -135,10 +135,10 @@ export function Navbar() {
           <ThemeToggleButton />
 
           <a
-            href="#collection"
+            href="#contact"
             className="rounded-xl bg-[#141210] px-5 py-2.5 text-sm font-semibold tracking-wide text-[#f7f4ef] shadow-[0_0_24px_rgba(20,18,16,0.16)] transition-all duration-300 hover:scale-[1.02] hover:bg-black dark:bg-[#e8dcc8] dark:text-[#080808] dark:shadow-[0_0_24px_rgba(232,220,200,0.22)] dark:hover:bg-white dark:hover:shadow-[0_0_32px_rgba(255,255,255,0.35)]"
           >
-            Shop Now
+            Inquire Now
           </a>
         </div>
 
@@ -199,11 +199,11 @@ export function Navbar() {
               ))}
             </ul>
             <a
-              href="#collection"
+              href="#contact"
               onClick={() => setMobileOpen(false)}
               className="mt-4 block w-full rounded-xl bg-[#141210] py-3 text-center text-sm font-semibold tracking-wide text-[#f7f4ef] transition-colors hover:bg-black dark:bg-[#e8dcc8] dark:text-[#080808] dark:hover:bg-white"
             >
-              Shop Now
+              Inquire Now
             </a>
           </motion.div>
         )}

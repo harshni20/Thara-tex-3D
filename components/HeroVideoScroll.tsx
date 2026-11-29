@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 
 const VIDEO_SRC = "/tshirt/T-shirt_unfurls_with_fabric_waves_8e441455.mp4"
-const TARGET_FRAME_COUNT = 140
+const FAST_PASS_FRAMES = 36
+const FULL_PASS_FRAMES = 140
 
 interface HeroVideoScrollProps {
   children?: ReactNode
@@ -111,7 +112,51 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       }
     }
 
-    // Background frame extractor for zero-latency 60/120fps canvas scrubbing
+    // Two-stage progressive frame extractor:
+    // Pass 1 (36 frames) activates <canvas> cross-fade scrubbing in ~0.5s
+    // Pass 2 (140 frames) upgrades silently for ultra-dense sub-frame smoothness
+    const capturePass = async (
+      extractor: HTMLVideoElement,
+      count: number,
+      duration: number
+    ): Promise<ImageBitmap[]> => {
+      const captured: ImageBitmap[] = []
+      const safeMaxTime = Math.max(0, duration - 0.03)
+      const targetWidth = Math.min(extractor.videoWidth || 1280, 1280)
+
+      for (let i = 0; i < count; i++) {
+        if (cancelled) break
+        const t = (i / (count - 1)) * safeMaxTime
+
+        await new Promise<void>((resolve) => {
+          let settled = false
+          const done = () => {
+            if (settled) return
+            settled = true
+            extractor.removeEventListener("seeked", done)
+            window.clearTimeout(timer)
+            resolve()
+          }
+          const timer = window.setTimeout(done, 160)
+          extractor.addEventListener("seeked", done)
+          extractor.currentTime = t
+        })
+
+        if (cancelled) break
+        try {
+          const bitmap = await createImageBitmap(extractor, {
+            resizeWidth: targetWidth,
+            resizeQuality: "medium",
+          })
+          captured.push(bitmap)
+        } catch {
+          break
+        }
+      }
+
+      return captured
+    }
+
     const extractFramesInBackground = async (duration: number) => {
       if (typeof window.createImageBitmap !== "function") return
 
@@ -141,52 +186,47 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
 
       if (cancelled || extractor.readyState < 2) return
 
-      const totalFrames = TARGET_FRAME_COUNT
-      const captured: ImageBitmap[] = []
-      const safeMaxTime = Math.max(0, duration - 0.03)
-
-      for (let i = 0; i < totalFrames; i++) {
-        if (cancelled) break
-        const t = (i / (totalFrames - 1)) * safeMaxTime
-
-        await new Promise<void>((resolve) => {
-          const onSeeked = () => {
-            extractor.removeEventListener("seeked", onSeeked)
-            resolve()
-          }
-          extractor.addEventListener("seeked", onSeeked)
-          extractor.currentTime = t
-        })
-
-        if (cancelled) break
-        try {
-          const bitmap = await createImageBitmap(extractor, {
-            resizeWidth: Math.min(extractor.videoWidth || 1280, 1280),
-            resizeQuality: "medium",
-          })
-          captured.push(bitmap)
-        } catch {
-          break
-        }
-      }
-
+      // Pass 1: Fast activation
+      const fastFrames = await capturePass(extractor, FAST_PASS_FRAMES, duration)
       if (cancelled) {
-        captured.forEach((b) => b.close())
+        fastFrames.forEach((b) => b.close())
         return
       }
 
-      if (captured.length >= 24) {
-        framesRef.current = captured
+      if (fastFrames.length >= 16) {
+        framesRef.current = fastFrames
         resizeCanvas()
         const initialFloat = Math.min(
-          captured.length - 1,
-          Math.max(0, smoothProgressRef.current * (captured.length - 1))
+          fastFrames.length - 1,
+          Math.max(0, smoothProgressRef.current * (fastFrames.length - 1))
         )
         lastDrawnFloatRef.current = initialFloat
         drawBlendedFrameToCanvas(initialFloat)
         setCanvasReady(true)
       } else {
-        captured.forEach((b) => b.close())
+        fastFrames.forEach((b) => b.close())
+        return
+      }
+
+      // Pass 2: Full ultra-dense 140-frame upgrade
+      const fullFrames = await capturePass(extractor, FULL_PASS_FRAMES, duration)
+      if (cancelled) {
+        fullFrames.forEach((b) => b.close())
+        return
+      }
+
+      if (fullFrames.length >= 60) {
+        const oldFrames = framesRef.current
+        framesRef.current = fullFrames
+        const upgradedFloat = Math.min(
+          fullFrames.length - 1,
+          Math.max(0, smoothProgressRef.current * (fullFrames.length - 1))
+        )
+        lastDrawnFloatRef.current = upgradedFloat
+        drawBlendedFrameToCanvas(upgradedFloat)
+        oldFrames.forEach((b) => b.close())
+      } else {
+        fullFrames.forEach((b) => b.close())
       }
     }
 
@@ -229,8 +269,8 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
           : 0.016
       lastTickTimeRef.current = now
 
-      // Frame-rate independent exponential smoothing (consistent across 60/120/144Hz)
-      const alpha = 1 - Math.exp(-9 * dt)
+      // Frame-rate independent exponential smoothing (silky inertia across 60/120/144Hz)
+      const alpha = 1 - Math.exp(-7 * dt)
       smoothProgressRef.current +=
         (targetProgressRef.current - smoothProgressRef.current) * alpha
 
@@ -294,8 +334,8 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       aria-label="THARA TEX Transformation Showcase"
       className="relative h-[600vh] w-full"
     >
-      {/* Sticky full-viewport stage */}
-      <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden bg-[#f7f4ef] transition-colors duration-300 dark:bg-[#080808]">
+      {/* Sticky full-viewport stage (dvh handles mobile browser toolbars cleanly) */}
+      <div className="sticky top-0 flex h-dvh w-full items-center justify-center overflow-hidden bg-[#f7f4ef] transition-colors duration-300 dark:bg-[#080808]">
         {/* Subtle studio radial backdrop */}
         <div
           aria-hidden="true"

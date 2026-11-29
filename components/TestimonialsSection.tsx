@@ -12,8 +12,8 @@ const highlights = [
     label: "Crafted in India's Textile Capital",
   },
   {
-    metric: "Daily",
-    label: "Built Strictly for Regular T-Shirt Use",
+    metric: "5 Colors",
+    label: "Per Wholesale Packet · 100% Cotton",
   },
 ]
 

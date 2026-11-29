@@ -67,8 +67,8 @@ export function ScrollTextOverlays() {
         <div
           key={step.id}
           id={step.id === "philosophy" ? "philosophy" : undefined}
-          className={`flex h-screen w-full flex-col items-center justify-center px-5 sm:px-8 md:px-12 ${
-            index === 0 ? "justify-start pt-24 sm:pt-28 md:pt-32" : ""
+          className={`flex h-screen w-full flex-col items-center justify-center px-4 sm:px-8 md:px-12 ${
+            index === 0 ? "justify-start pt-20 sm:pt-24 md:pt-32" : ""
           }`}
         >
           {index === 0 && (
@@ -76,12 +76,12 @@ export function ScrollTextOverlays() {
               initial={{ opacity: 0, y: -18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75, ease: easeCurve }}
-              className="pointer-events-auto mb-8 rounded-2xl border border-white/80 bg-white/65 px-8 py-5 text-center shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:mb-10 md:px-12 md:py-6"
+              className="pointer-events-auto mb-4 rounded-2xl border border-white/80 bg-white/65 px-5 py-3 text-center shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md sm:mb-8 sm:px-8 sm:py-5 dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:mb-10 md:px-12 md:py-6"
             >
-              <span className="mb-1.5 block text-xs font-semibold tracking-[0.3em] text-[#9d7942] uppercase dark:text-[#e8dcc8]">
+              <span className="mb-1 block text-[10px] font-semibold tracking-[0.26em] text-[#9d7942] uppercase sm:mb-1.5 sm:text-xs sm:tracking-[0.3em] dark:text-[#e8dcc8]">
                 THARA TEX · Brand
               </span>
-              <h1 className="text-3xl font-black tracking-[0.12em] text-[#141210] uppercase dark:text-white sm:text-5xl md:text-6xl">
+              <h1 className="text-2xl font-black tracking-[0.1em] text-[#141210] uppercase sm:text-4xl sm:tracking-[0.12em] dark:text-white md:text-6xl">
                 KODISIYA T-SHIRT
               </h1>
             </motion.div>
@@ -89,7 +89,7 @@ export function ScrollTextOverlays() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: false, amount: 0.35 }}
+            viewport={{ once: false, amount: 0.25 }}
             variants={{
               hidden: {},
               visible: {
@@ -98,7 +98,7 @@ export function ScrollTextOverlays() {
                 },
               },
             }}
-            className="grid w-full max-w-7xl grid-cols-1 items-center gap-6 md:grid-cols-2 md:gap-16"
+            className="grid w-full max-w-7xl grid-cols-1 items-center gap-3.5 sm:gap-6 md:grid-cols-2 md:gap-16"
           >
             {/* Left Headline Card */}
             <motion.div
@@ -110,12 +110,12 @@ export function ScrollTextOverlays() {
                   transition: { duration: 0.8, ease: easeCurve },
                 },
               }}
-              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-7 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:p-10"
+              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-5 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md sm:p-7 dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:p-10"
             >
-              <span className="mb-3 block text-xs font-semibold tracking-[0.28em] text-[#9d7942] uppercase dark:text-[#e8dcc8]">
+              <span className="mb-2 block text-[10px] font-semibold tracking-[0.24em] text-[#9d7942] uppercase sm:mb-3 sm:text-xs sm:tracking-[0.28em] dark:text-[#e8dcc8]">
                 {step.tag}
               </span>
-              <h2 className="text-4xl leading-[1.05] font-bold tracking-tight text-[#141210] dark:text-white sm:text-5xl md:text-7xl">
+              <h2 className="text-2xl leading-[1.08] font-bold tracking-tight text-[#141210] sm:text-4xl dark:text-white md:text-7xl">
                 {step.headline}
               </h2>
             </motion.div>
@@ -130,9 +130,9 @@ export function ScrollTextOverlays() {
                   transition: { duration: 0.8, ease: easeCurve },
                 },
               }}
-              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-7 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:p-10"
+              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-5 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md sm:p-7 dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:p-10"
             >
-              <p className="text-base leading-relaxed text-[#141210]/80 dark:text-white/80 sm:text-lg md:text-xl">
+              <p className="text-sm leading-relaxed text-[#141210]/80 sm:text-lg dark:text-white/80 md:text-xl">
                 {step.paragraph}
               </p>
 

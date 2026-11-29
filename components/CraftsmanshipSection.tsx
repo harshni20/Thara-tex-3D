@@ -20,9 +20,9 @@ const garmentSpecs: GarmentSpec[] = [
       "Engineered in Tiruppur with 100% pure combed cotton for a soft, breathable feel that holds its neckline and shape through everyday wear.",
     specs: [
       { label: "Fabric", value: "100% Pure Combed Cotton" },
-      { label: "Purpose", value: "Regular Daily T-Shirt Wear" },
+      { label: "Wholesale Pack", value: "1 Packet = 5 T-Shirt Colors" },
       { label: "Collar", value: "High-Recovery Ribbed Crew" },
-      { label: "Fit", value: "Classic Daily Regular Cut" },
+      { label: "Sizes", value: "M, L, XL, 2XL, 3XL" },
     ],
   },
   {
@@ -43,9 +43,9 @@ const garmentSpecs: GarmentSpec[] = [
     name: "Classic Heavyweight Tee",
     tagline: "Durable 100% Cotton · Built for Repeated Washes",
     description:
-      "Substantial 260 GSM 100% cotton knit crafted for people who want a sturdy, soft daily-wear T-shirt that lasts wash after wash.",
+      "Substantial 200 GSM 100% cotton knit crafted for people who want a sturdy, soft daily-wear T-shirt that lasts wash after wash.",
     specs: [
-      { label: "Weight", value: "260 GSM 100% Pure Cotton" },
+      { label: "Weight", value: "200 GSM 100% Pure Cotton" },
       { label: "Durability", value: "Double-Stitched Hem & Shoulders" },
       { label: "Use", value: "Strictly Daily Casual Wear" },
       { label: "Origin", value: "Crafted by THARA TEX · Tiruppur" },

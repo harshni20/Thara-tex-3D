@@ -83,6 +83,15 @@ export function Footer() {
                 72/32, Nesavalar Colony 2nd St, near Mariyamman Temple,
                 Thirumalai Nagar, Nesavalar Colony, Tiruppur, Tamil Nadu 641602
               </address>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=THARA+TEX%2C+48HW%2B94+Tiruppur%2C+Tamil+Nadu+641602"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#141210] px-3.5 py-1.5 text-xs font-semibold text-[#f7f4ef] transition-transform hover:scale-[1.02] dark:bg-[#e8dcc8] dark:text-[#080808]"
+              >
+                <span>Get Directions</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
 
             <div>
@@ -93,6 +102,15 @@ export function Footer() {
                 CK Baniyan Market, 194/50D, Bhavani Main Rd, Ashokapuram,
                 Erode, Tamil Nadu 638004
               </address>
+              <a
+                href="https://www.google.com/maps/dir/?api=1&destination=CK+Baniyan+Market%2C+194%2F50D%2C+Bhavani+Main+Rd%2C+Ashokapuram%2C+Erode%2C+Tamil+Nadu+638004"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[#141210] px-3.5 py-1.5 text-xs font-semibold text-[#f7f4ef] transition-transform hover:scale-[1.02] dark:bg-[#e8dcc8] dark:text-[#080808]"
+              >
+                <span>Get Directions</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </div>
@@ -187,19 +205,19 @@ export function Footer() {
           <div className="relative h-72 w-full overflow-hidden sm:h-80 md:h-96">
             <iframe
               title="THARA TEX Location on Google Maps"
-              src="https://maps.google.com/maps?q=11.1285444,77.3446285+(THARA%20TEX)&t=&z=18&ie=UTF8&iwloc=B&output=embed"
+              src="https://www.google.com/maps?q=THARA+TEX,+72/32,+Nesavalar+Colony+2nd+St,+Tiruppur,+Tamil+Nadu+641602&hl=en&z=18&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-full w-full border-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              className="pointer-events-none h-full w-full border-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
 
-            {/* Clickable overlay & floating Google Maps launch bar */}
+            {/* Clickable overlay & floating Google Maps Directions bar */}
             <a
-              href="https://maps.app.goo.gl/arFmjPT5mJUEEmR89"
+              href="https://www.google.com/maps/dir/?api=1&destination=THARA+TEX%2C+48HW%2B94+Tiruppur%2C+Tamil+Nadu+641602"
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Open THARA TEX in Google Maps"
-              className="absolute inset-0 z-10 flex items-end justify-between bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent p-5 transition-colors duration-300 hover:from-[#080808]/90 md:p-7"
+              aria-label="Get Directions to THARA TEX in Google Maps"
+              className="absolute inset-0 z-20 flex items-end justify-between bg-gradient-to-t from-[#080808]/80 via-transparent to-transparent p-5 transition-colors duration-300 hover:from-[#080808]/90 md:p-7"
             >
               <div>
                 <span className="text-xs font-semibold tracking-[0.25em] text-[#d4b483] uppercase">
@@ -210,7 +228,7 @@ export function Footer() {
                 </p>
               </div>
               <span className="inline-flex items-center gap-2 rounded-xl bg-[#e8dcc8] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#080808] shadow-[0_0_24px_rgba(232,220,200,0.3)] transition-all duration-300 group-hover:scale-105 group-hover:bg-white md:text-sm">
-                <span>Open in Google Maps</span>
+                <span>Get Directions</span>
                 <span aria-hidden="true">→</span>
               </span>
             </a>
@@ -225,12 +243,12 @@ export function Footer() {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             <a
-              href="https://maps.app.goo.gl/arFmjPT5mJUEEmR89"
+              href="https://www.google.com/maps/dir/?api=1&destination=THARA+TEX%2C+48HW%2B94+Tiruppur%2C+Tamil+Nadu+641602"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[#9d7942] transition-colors hover:text-[#141210] dark:text-[#d4b483] dark:hover:text-white"
             >
-              View Location on Google Maps →
+              Get Directions on Google Maps →
             </a>
             <a href="#contact" className="transition-colors hover:text-[#141210] dark:hover:text-white/80">
               Instagram
