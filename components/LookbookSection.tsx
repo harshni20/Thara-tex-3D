@@ -40,7 +40,7 @@ export function LookbookSection() {
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >
@@ -61,7 +61,7 @@ export function LookbookSection() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.01 }}
           variants={{
             hidden: {},
             visible: {

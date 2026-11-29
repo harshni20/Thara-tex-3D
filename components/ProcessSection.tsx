@@ -71,7 +71,7 @@ export function ProcessSection() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.1 }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col justify-between gap-6 md:flex-row md:items-end"
         >

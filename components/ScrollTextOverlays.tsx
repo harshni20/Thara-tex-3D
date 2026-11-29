@@ -67,8 +67,10 @@ export function ScrollTextOverlays() {
         <div
           key={step.id}
           id={step.id === "philosophy" ? "philosophy" : undefined}
-          className={`flex h-screen w-full flex-col items-center justify-center px-4 sm:px-8 md:px-12 ${
-            index === 0 ? "justify-start pt-20 sm:pt-24 md:pt-32" : ""
+          className={`flex h-screen w-full flex-col items-center px-4 sm:px-8 md:px-12 ${
+            index === 0
+              ? "justify-between pt-20 pb-16 sm:pt-24 sm:pb-20 md:justify-center md:pt-32 md:pb-0"
+              : "justify-end pb-16 sm:pb-20 md:justify-center md:pb-0"
           }`}
         >
           {index === 0 && (
@@ -89,7 +91,7 @@ export function ScrollTextOverlays() {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: false, amount: 0.25 }}
+            viewport={{ once: false, amount: 0.2 }}
             variants={{
               hidden: {},
               visible: {
@@ -98,7 +100,7 @@ export function ScrollTextOverlays() {
                 },
               },
             }}
-            className="grid w-full max-w-7xl grid-cols-1 items-center gap-3.5 sm:gap-6 md:grid-cols-2 md:gap-16"
+            className="grid w-full max-w-7xl grid-cols-1 items-center gap-3.5 sm:gap-6 md:grid-cols-2 md:gap-8 lg:gap-16"
           >
             {/* Left Headline Card */}
             <motion.div
@@ -110,12 +112,12 @@ export function ScrollTextOverlays() {
                   transition: { duration: 0.8, ease: easeCurve },
                 },
               }}
-              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-5 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md sm:p-7 dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:p-10"
+              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-5 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md sm:p-7 dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] lg:p-10"
             >
               <span className="mb-2 block text-[10px] font-semibold tracking-[0.24em] text-[#9d7942] uppercase sm:mb-3 sm:text-xs sm:tracking-[0.28em] dark:text-[#e8dcc8]">
                 {step.tag}
               </span>
-              <h2 className="text-2xl leading-[1.08] font-bold tracking-tight text-[#141210] sm:text-4xl dark:text-white md:text-7xl">
+              <h2 className="text-2xl leading-[1.08] font-bold tracking-tight text-[#141210] sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl dark:text-white">
                 {step.headline}
               </h2>
             </motion.div>
@@ -130,9 +132,9 @@ export function ScrollTextOverlays() {
                   transition: { duration: 0.8, ease: easeCurve },
                 },
               }}
-              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-5 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md sm:p-7 dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] md:p-10"
+              className="pointer-events-auto rounded-2xl border border-white/80 bg-white/65 p-5 text-left shadow-[0_20px_60px_rgba(20,18,16,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md sm:p-7 dark:border-white/30 dark:bg-gradient-to-br dark:from-white/22 dark:via-[#e8dcc8]/14 dark:to-white/10 dark:shadow-[0_20px_60px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.28)] lg:p-10"
             >
-              <p className="text-sm leading-relaxed text-[#141210]/80 sm:text-lg dark:text-white/80 md:text-xl">
+              <p className="text-sm leading-relaxed text-[#141210]/80 sm:text-base md:text-lg dark:text-white/80 lg:text-xl">
                 {step.paragraph}
               </p>
 

@@ -35,7 +35,7 @@ export function BrandStory() {
         <motion.div
           initial={{ opacity: 0, y: 36 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-4xl"
         >
@@ -54,7 +54,7 @@ export function BrandStory() {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.01 }}
           variants={{
             hidden: {},
             visible: {

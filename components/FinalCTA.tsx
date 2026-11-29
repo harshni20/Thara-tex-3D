@@ -19,7 +19,7 @@ export function FinalCTA() {
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           className="rounded-3xl border border-black/10 bg-white/80 p-10 shadow-[0_30px_90px_rgba(0,0,0,0.1)] backdrop-blur-md dark:border-white/15 dark:bg-white/[0.04] dark:shadow-[0_30px_90px_rgba(0,0,0,0.65)] md:-rotate-1 md:p-16"
         >

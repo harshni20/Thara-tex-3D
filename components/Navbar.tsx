@@ -117,14 +117,14 @@ export function Navbar() {
           </span>
         </a>
 
-        {/* Desktop Links */}
-        <div className="hidden items-center gap-6 md:flex">
+        {/* Desktop Links (lg+ so 768px tablets never wrap) */}
+        <div className="hidden items-center gap-6 lg:flex">
           <ul className="flex items-center gap-7">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="text-sm font-medium tracking-wide text-[#141210]/75 transition-colors duration-300 hover:text-[#141210] dark:text-white/75 dark:hover:text-white"
+                  className="whitespace-nowrap text-sm font-medium tracking-wide text-[#141210]/75 transition-colors duration-300 hover:text-[#141210] dark:text-white/75 dark:hover:text-white"
                 >
                   {link.label}
                 </a>
@@ -136,14 +136,14 @@ export function Navbar() {
 
           <a
             href="#contact"
-            className="rounded-xl bg-[#141210] px-5 py-2.5 text-sm font-semibold tracking-wide text-[#f7f4ef] shadow-[0_0_24px_rgba(20,18,16,0.16)] transition-all duration-300 hover:scale-[1.02] hover:bg-black dark:bg-[#e8dcc8] dark:text-[#080808] dark:shadow-[0_0_24px_rgba(232,220,200,0.22)] dark:hover:bg-white dark:hover:shadow-[0_0_32px_rgba(255,255,255,0.35)]"
+            className="whitespace-nowrap rounded-xl bg-[#141210] px-5 py-2.5 text-sm font-semibold tracking-wide text-[#f7f4ef] shadow-[0_0_24px_rgba(20,18,16,0.16)] transition-all duration-300 hover:scale-[1.02] hover:bg-black dark:bg-[#e8dcc8] dark:text-[#080808] dark:shadow-[0_0_24px_rgba(232,220,200,0.22)] dark:hover:bg-white dark:hover:shadow-[0_0_32px_rgba(255,255,255,0.35)]"
           >
             Inquire Now
           </a>
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2.5 md:hidden">
+        {/* Mobile & Tablet Controls */}
+        <div className="flex items-center gap-2.5 lg:hidden">
           <ThemeToggleButton />
 
           <button
@@ -183,7 +183,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="mt-2 rounded-2xl border border-black/15 bg-[#f7f4ef]/95 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/15 dark:bg-[#0d0c0b]/95 dark:shadow-[0_20px_50px_rgba(0,0,0,0.75)] md:hidden"
+            className="mt-2 rounded-2xl border border-black/15 bg-[#f7f4ef]/95 p-5 shadow-[0_20px_50px_rgba(0,0,0,0.18)] backdrop-blur-xl dark:border-white/15 dark:bg-[#0d0c0b]/95 dark:shadow-[0_20px_50px_rgba(0,0,0,0.75)] lg:hidden"
           >
             <ul className="flex flex-col gap-3">
               {navLinks.map((link) => (

@@ -23,6 +23,7 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
   const framesRef = useRef<ImageBitmap[]>([])
   const lastDrawnFloatRef = useRef<number>(-1)
   const lastTickTimeRef = useRef<number>(0)
+  const isHeroInViewRef = useRef<boolean>(true)
   const rafIdRef = useRef<number | null>(null)
 
   const [isReady, setIsReady] = useState(false)
@@ -40,6 +41,8 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
       if (!container) return
 
       const rect = container.getBoundingClientRect()
+      isHeroInViewRef.current = rect.bottom > 0 && rect.top < window.innerHeight
+
       const scrollableDistance = container.offsetHeight - window.innerHeight
       if (scrollableDistance <= 0) return
 
@@ -78,8 +81,13 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
 
       ctx.clearRect(0, 0, cw, ch)
 
-      // object-contain math with subtle 1.08 scale to push corner watermark out
-      const scale = Math.min(cw / baseBitmap.width, ch / baseBitmap.height) * 1.08
+      // Use full-bleed cover on portrait/mobile screens so the video fills the screen,
+      // and contain on landscape/desktop screens with a subtle 1.08 scale to push corner watermark out.
+      const isPortrait = ch > cw
+      const baseScale = isPortrait
+        ? Math.max(cw / baseBitmap.width, ch / baseBitmap.height)
+        : Math.min(cw / baseBitmap.width, ch / baseBitmap.height)
+      const scale = baseScale * (isPortrait ? 1.04 : 1.08)
       const drawW = baseBitmap.width * scale
       const drawH = baseBitmap.height * scale
       const drawX = (cw - drawW) / 2
@@ -100,7 +108,8 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
     const resizeCanvas = () => {
       const canvas = canvasRef.current
       if (!canvas) return
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const isMobile = window.innerWidth < 768
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2)
       const w = canvas.clientWidth
       const h = canvas.clientHeight
       if (w > 0 && h > 0) {
@@ -122,7 +131,9 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
     ): Promise<ImageBitmap[]> => {
       const captured: ImageBitmap[] = []
       const safeMaxTime = Math.max(0, duration - 0.03)
-      const targetWidth = Math.min(extractor.videoWidth || 1280, 1280)
+      const isMobile = window.innerWidth < 768
+      const maxW = isMobile ? 720 : 1280
+      const targetWidth = Math.min(extractor.videoWidth || maxW, maxW)
 
       for (let i = 0; i < count; i++) {
         if (cancelled) break
@@ -208,14 +219,16 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
         return
       }
 
-      // Pass 2: Full ultra-dense 140-frame upgrade
-      const fullFrames = await capturePass(extractor, FULL_PASS_FRAMES, duration)
+      // Pass 2: Full ultra-dense frame upgrade (72 frames on mobile to prevent memory stalls, 140 on desktop)
+      const isMobile = window.innerWidth < 768
+      const fullCount = isMobile ? 72 : FULL_PASS_FRAMES
+      const fullFrames = await capturePass(extractor, fullCount, duration)
       if (cancelled) {
         fullFrames.forEach((b) => b.close())
         return
       }
 
-      if (fullFrames.length >= 60) {
+      if (fullFrames.length >= 40) {
         const oldFrames = framesRef.current
         framesRef.current = fullFrames
         const upgradedFloat = Math.min(
@@ -269,27 +282,29 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
           : 0.016
       lastTickTimeRef.current = now
 
-      // Frame-rate independent exponential smoothing (silky inertia across 60/120/144Hz)
-      const alpha = 1 - Math.exp(-7 * dt)
-      smoothProgressRef.current +=
-        (targetProgressRef.current - smoothProgressRef.current) * alpha
+      if (isHeroInViewRef.current) {
+        // Frame-rate independent exponential smoothing (silky inertia across 60/120/144Hz)
+        const alpha = 1 - Math.exp(-7 * dt)
+        smoothProgressRef.current +=
+          (targetProgressRef.current - smoothProgressRef.current) * alpha
 
-      if (progressBarRef.current) {
-        progressBarRef.current.style.transform = `scaleX(${smoothProgressRef.current})`
-      }
-
-      const frames = framesRef.current
-      if (frames.length > 0) {
-        const exactFrame = Math.min(
-          frames.length - 1,
-          Math.max(0, smoothProgressRef.current * (frames.length - 1))
-        )
-        if (Math.abs(exactFrame - lastDrawnFloatRef.current) > 0.004) {
-          lastDrawnFloatRef.current = exactFrame
-          drawBlendedFrameToCanvas(exactFrame)
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${smoothProgressRef.current})`
         }
-      } else {
-        seekFallbackVideo()
+
+        const frames = framesRef.current
+        if (frames.length > 0) {
+          const exactFrame = Math.min(
+            frames.length - 1,
+            Math.max(0, smoothProgressRef.current * (frames.length - 1))
+          )
+          if (Math.abs(exactFrame - lastDrawnFloatRef.current) > 0.004) {
+            lastDrawnFloatRef.current = exactFrame
+            drawBlendedFrameToCanvas(exactFrame)
+          }
+        } else {
+          seekFallbackVideo()
+        }
       }
 
       rafIdRef.current = window.requestAnimationFrame(tick)
@@ -360,7 +375,7 @@ export function HeroVideoScroll({ children }: HeroVideoScrollProps) {
                 }
               }}
               onError={() => setHasError(true)}
-              className={`h-full w-full scale-[1.08] object-contain transition-opacity duration-500 ${
+              className={`h-full w-full transition-opacity duration-500 [@media(orientation:landscape)]:scale-[1.08] [@media(orientation:landscape)]:object-contain [@media(orientation:portrait)]:scale-[1.04] [@media(orientation:portrait)]:object-cover ${
                 isReady && !canvasReady ? "opacity-100" : "opacity-0"
               }`}
             />

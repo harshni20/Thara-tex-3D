@@ -40,7 +40,7 @@ export function TestimonialsSection() {
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.01 }}
           transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
           className="grid grid-cols-1 gap-8 border-b border-black/10 pb-16 sm:grid-cols-3 dark:border-white/10"
         >
@@ -63,7 +63,7 @@ export function TestimonialsSection() {
               key={t.author}
               initial={{ opacity: 0, y: 28 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.01 }}
               transition={{
                 duration: 0.75,
                 delay: index * 0.12,
